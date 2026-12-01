@@ -55,6 +55,10 @@ let observer: IntersectionObserver | null = null
 let frame = 0
 let burstUntil = 0
 let started = false
+let scrollTimer = 0
+let lastScrollSample = 0
+const SCROLL_SAMPLE_MS = 64
+// The optical renderer remains live; only the non-geometric contrast sampling is rate limited.
 
 const media = (query: string) => typeof window !== "undefined" && window.matchMedia(query).matches
 
@@ -272,7 +276,7 @@ function invalidate(rebuildFields: boolean) {
     surface.tint = undefined
     surface.lastSample = undefined
   }
-  schedule(700)
+  schedule()
 }
 
 function start() {
@@ -284,10 +288,21 @@ function start() {
       const surface = surfaces.get(entry.target as HTMLElement)
       if (surface) surface.visible = entry.isIntersecting
     }
-    schedule(700)
+    schedule()
   })
 
-  document.addEventListener("scroll", () => schedule(), { capture: true, passive: true })
+  document.addEventListener("scroll", () => {
+    const now = performance.now()
+    if (now - lastScrollSample >= SCROLL_SAMPLE_MS) {
+      lastScrollSample = now
+      schedule()
+    }
+    window.clearTimeout(scrollTimer)
+    scrollTimer = window.setTimeout(() => {
+      lastScrollSample = performance.now()
+      schedule()
+    }, SCROLL_SAMPLE_MS)
+  }, { capture: true, passive: true })
   let resizeTimer = 0
   window.addEventListener("resize", () => {
     window.clearTimeout(resizeTimer)
