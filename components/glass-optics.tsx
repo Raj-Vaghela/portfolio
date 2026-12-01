@@ -72,6 +72,10 @@ export const GlassOptics = memo(function GlassOptics({
 }: GlassOpticsProps) {
   const { forcedTheme, resolvedTheme } = useTheme()
   const [reducedTransparency, setReducedTransparency] = useState(false)
+  const [gpuPreview, setGpuPreview] = useState(false)
+  useEffect(() => {
+    setGpuPreview(new URLSearchParams(window.location.search).get("glass") === "gpu")
+  }, [])
 
   useEffect(() => {
     const query = window.matchMedia("(prefers-reduced-transparency: reduce)")
@@ -99,7 +103,7 @@ export const GlassOptics = memo(function GlassOptics({
   }, [backdropSelector, holdsText, adaptsFrost])
 
   return (
-    <div ref={layer} className="glass-optics" aria-hidden="true" data-portfolio-optics={surface}>
+    <div ref={layer} className="glass-optics" aria-hidden="true" data-portfolio-optics={surface} data-glass-path={gpuPreview && isReadingSurface ? "gpu-preview" : "baseline"}>
       <LiquidGlass
         material="clear"
         refraction="lens"
@@ -107,8 +111,9 @@ export const GlassOptics = memo(function GlassOptics({
         // backdrop compositor. Unlike a separate WebGL snapshot, it stays
         // locked to native nested scrolling, with refraction active throughout.
         // iOS uses the library's WebGL path since WebKit lacks SVG backdrop filters.
-        renderer={backdropSelector === "#portfolio-mobile-portrait" ? "svg" : "auto"}
-        mobileFallback={backdropSelector === "#portfolio-mobile-portrait" ? "svg" : undefined}
+        renderer={gpuPreview && isReadingSurface ? "webgl" : backdropSelector === "#portfolio-mobile-portrait" ? "svg" : "auto"}
+        webglScene="auto"
+        mobileFallback={!gpuPreview || !isReadingSurface ? (backdropSelector === "#portfolio-mobile-portrait" ? "svg" : undefined) : undefined}
         lensOptions={lensOptions}
         radius={design.radius}
         displacementScale={design.displacement}
