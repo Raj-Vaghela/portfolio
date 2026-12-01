@@ -32,6 +32,34 @@ function WallpaperGlassIcon({ children }: { children: ReactNode }) {
 }
 
 export default function Page() {
+
+  useEffect(() => {
+    if (new URLSearchParams(window.location.search).get("perf") !== "1") return
+    const el = document.createElement("output")
+    el.setAttribute("aria-label", "Scroll frame timing")
+    Object.assign(el.style, {position:"fixed",bottom:"10px",right:"10px",zIndex:"99999",pointerEvents:"none",padding:"8px 10px",background:"#111e",color:"#e0ffe6",font:"11px monospace",borderRadius:"8px",whiteSpace:"pre"})
+    el.textContent = "Scroll to measure"
+    document.body.appendChild(el)
+    let raf = 0, previous = 0, until = 0, samples: number[] = []
+    const tick = (now: number) => {
+      if (previous) samples.push(now - previous)
+      previous = now
+      if (samples.length >= 30 || now >= until) {
+        if (samples.length) {
+          const sorted = [...samples].sort((a,b) => a-b)
+          const average = samples.reduce((a,b) => a+b,0)/samples.length
+          el.textContent = "Scroll rAF ~" + Math.round(1000/average) + " FPS\nP95 " + sorted[Math.ceil(sorted.length*.95)-1].toFixed(1) + " ms"
+        }
+        samples = []
+      }
+      if (now < until) raf = requestAnimationFrame(tick)
+      else {raf = 0; previous = 0}
+    }
+    const scroll = () => {until = performance.now()+220; if (!raf) raf = requestAnimationFrame(tick)}
+    document.addEventListener("scroll",scroll,{capture:true,passive:true})
+    return () => {document.removeEventListener("scroll",scroll,true);cancelAnimationFrame(raf);el.remove()}
+  }, [])
+
   const [isContactOpen, setContactOpen] = useState(false)
   const [isProjectsOpen, setProjectsOpen] = useState(false)
   const [isChatOpen, setChatOpen] = useState(false)
