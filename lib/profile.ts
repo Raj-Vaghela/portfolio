@@ -14,8 +14,8 @@ export const currentWork = [
   "Built and operated multi-cloud pricing pipelines across 22 providers, with isolated ingestion, currency normalisation, stable identifiers and data-quality controls.",
   "Developed live GPU availability tracking with approximately three-minute refreshes, containerised deployment and stock alerts.",
   "Designed and evolved shared PostgreSQL/Supabase data models using migrations, materialised views, partitioning, row-level security and vector search.",
-  "Engineered Go services for sovereign Kubernetes, including secure secrets management, model-import GPU sizing, fleet lifecycle and tenant access controls.",
-  "Delivered customer portal capabilities for redeployment, build cancellation, Kubernetes upgrades and GitHub integration, supported by automated security and regression tests.",
+  "Engineered Go backend services, secure credential handling and access controls.",
+  "Developed customer-facing software workflows, API integrations and automated security and regression tests.",
   "Built backend and AI capabilities for an infrastructure recommendation agent using LangGraph, multi-provider LLM routing, hybrid retrieval and live compute data.",
   "Developed a guarded natural-language-to-SQL assistant, an AI model catalogue and internal infrastructure dashboards; improved dashboard latency through scheduled materialised views."
 ] as const
@@ -44,12 +44,12 @@ export const professionalCases = [
     ]
   },
   {
-    "title": "Sovereign Kubernetes platform",
-    "summary": "Engineered secure cloud-native platform services and customer workflows.",
-    "details": "Developed Go control-plane capabilities for secrets management, deterministic GPU sizing, fleet lifecycle and tenant access. Implemented deployment and runtime workflows with automated tests.",
+    "title": "Secure backend engineering",
+    "summary": "Designed reliable backend services and secure application workflows.",
+    "details": "Developed Go services with secure credential handling, access controls and reliable state management, supported by automated tests.",
     "tags": [
       "Go",
-      "Kubernetes",
+
       "gRPC",
       "TypeScript"
     ]
@@ -83,12 +83,12 @@ export const technicalSkills = [
   "Python",
   "TypeScript",
   "SQL",
-  "Kubernetes",
+
   "GCP",
   "Docker",
-  "Pulumi",
-  "Flux",
-  "Helm",
+
+
+
   "gRPC/Connect",
   "OpenTelemetry",
   "GitHub Actions",

@@ -53,7 +53,7 @@ export default function Page() {
         <div className="portfolio-desktop" id="home">
           <section className="portfolio-hero" aria-labelledby="portfolio-name">
             <div>
-              <p className="portfolio-kicker">{profile.role} at {profile.employer}</p>
+              <p className="portfolio-kicker">{profile.role}</p>
               <h1 id="portfolio-name" className="portfolio-name">Raj Vaghela</h1>
               <p className="portfolio-summary">{profile.summary}</p>
               <div className="portfolio-hero-actions">
@@ -86,7 +86,7 @@ export default function Page() {
         </div>
 
         <div className="portfolio-wallpaper-heading">
-          <p className="portfolio-wallpaper-role">{profile.role} at {profile.employer}</p>
+          <p className="portfolio-wallpaper-role">{profile.role}</p>
           <h1>Raj Vaghela</h1>
         </div>
 

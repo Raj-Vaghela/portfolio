@@ -28,10 +28,10 @@ export function PortfolioContent({ onOpenProjectsModal, mobile = false, projects
                     </h2>
                     <PortfolioCard wallpaper={mobile} className="portfolio-about space-y-4">
                         <p className="dark:text-white text-gray-800 text-lg leading-relaxed">
-                            I&apos;m an <span className="dark:text-white text-black font-semibold">{profile.role} at {profile.employer}</span>, working across AI infrastructure, cloud-native platforms, data engineering and product development. I hold an MSc in Advanced Computer Science (Distinction) from the University of Leicester.
+                            I&apos;m an <span className="dark:text-white text-black font-semibold">{profile.role}</span>, working across AI infrastructure, data engineering, backend systems and product development. I hold an MSc in Advanced Computer Science (Distinction) from the University of Leicester.
                         </p>
                         <p className="dark:text-white text-gray-900 text-base leading-relaxed">
-                            I build systems that make cloud and GPU compute discoverable, deployable and reliable: from multi-cloud data pipelines and PostgreSQL architecture to Go-based Kubernetes services and intelligent applications grounded in live infrastructure data.
+                            I build systems that make cloud and GPU compute discoverable, deployable and reliable: from multi-cloud data pipelines and PostgreSQL architecture to Go-based backend services and intelligent applications grounded in live infrastructure data.
                         </p>
                         <p className="dark:text-white text-gray-900 text-base leading-relaxed">
                             My approach combines end-to-end ownership, design documentation, automated testing and operational reliability.
@@ -46,7 +46,7 @@ export function PortfolioContent({ onOpenProjectsModal, mobile = false, projects
                                 <div className="dark:text-white text-gray-800 text-sm mb-1">Status</div>
                                 <div className="dark:text-white text-black font-medium flex items-center gap-2">
                                     <div className="w-2 h-2 rounded-full bg-green-500" />
-                                    {profile.role} at {profile.employer}
+                                    {profile.role}
                                 </div>
                             </div>
                         </div>
@@ -67,7 +67,8 @@ export function PortfolioContent({ onOpenProjectsModal, mobile = false, projects
                                 <div>
                                     <div className="mb-1 flex items-center gap-2">
                                         <h3 className="text-2xl font-bold dark:text-white text-gray-800">{profile.employer}</h3>
-                                        <ProfileLink href="https://uk.linkedin.com/company/kordinlabs" label="LinkedIn" description="View Kordin Labs on LinkedIn" />
+
+
                                     </div>
                                     <p className="dark:text-white text-gray-900 text-lg">{profile.role}</p>
                                 </div>
@@ -198,7 +199,7 @@ export function PortfolioContent({ onOpenProjectsModal, mobile = false, projects
             <section className="portfolio-content-section" id={idPrefix + "professional-work"}>
                 <div>
                     <h2 className="portfolio-section-heading"><BriefcaseBusiness aria-hidden="true" /> Engineering case studies</h2>
-                    <p className="mb-4 text-sm dark:text-white/80 text-gray-800">Selected professional work at {profile.employer}.</p>
+                    <p className="mb-4 text-sm dark:text-white/80 text-gray-800">Selected examples of my engineering work.</p>
                     <div className="portfolio-project-grid">
                         {professionalCases.map(item => (
                             <PortfolioCard wallpaper={mobile} key={item.title} className="flex h-full flex-col">

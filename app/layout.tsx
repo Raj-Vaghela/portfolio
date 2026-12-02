@@ -27,11 +27,11 @@ const pressStart2P = Press_Start_2P({
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.rajvaghela.dev"),
   title: "Raj Vaghela | AI Systems Engineer",
-  description: profile.role + " at " + profile.employer + ". AI infrastructure, cloud platforms, data engineering and applied AI. Based in " + profile.location + ".",
+  description: profile.role + ". AI infrastructure, data engineering, backend systems and applied AI. Based in " + profile.location + ".",
   alternates: { canonical: "/" },
   openGraph: {
     title: "Raj Vaghela | AI Systems Engineer",
-    description: "AI infrastructure, sovereign Kubernetes, data platforms and applied AI at " + profile.employer + ". Explore my selected projects.",
+    description: "AI infrastructure, data engineering, backend systems and applied AI. Explore my selected projects.",
     url: "/",
     siteName: "Raj Vaghela",
     locale: "en_GB",
@@ -62,7 +62,7 @@ export default function RootLayout({
           jobTitle: profile.role,
           worksFor: { "@type": "Organization", name: profile.employer },
           sameAs: ["https://github.com/Raj-Vaghela", "https://www.linkedin.com/in/raj-vaghela/"],
-          knowsAbout: ["AI infrastructure", "Kubernetes", "Cloud data platforms", "Go", "PostgreSQL", "Applied AI", "LLM agents"],
+          knowsAbout: ["AI infrastructure", "Cloud data platforms", "Go", "PostgreSQL", "Applied AI", "LLM agents"],
         }).replace(/</g, "\\u003c") }} />
         <Analytics />
         <SpeedInsights />
