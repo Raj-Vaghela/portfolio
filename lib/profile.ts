@@ -2,7 +2,7 @@
 export const profile = {
   name: "Raj Vaghela",
   role: "AI Systems Engineer",
-  summary: "I build AI applications and the data systems behind them.",
+  summary: "I build the infrastructure behind AI.",
   employer: "Kordin Labs",
   roleStart: "January 2026",
   email: "vaghela.raj2581@gmail.com",
@@ -11,11 +11,102 @@ export const profile = {
 } as const
 
 export const currentWork = [
-  "Develop product features across frontend and backend codebases, working with both teams on user interfaces, APIs and integrations.",
-  "Take changes through implementation and review, regularly opening pull requests and reviewing teammates’ code.",
-  "Built cloud pricing pipelines across 22 providers and a GPU availability tracker with roughly three-minute refreshes.",
-  "Developed an AI assistant that recommends compute instances, AI models and application stacks.",
-  "Built model metadata pipelines for Hugging Face and NVIDIA NIMs, developed internal pricing and analytics dashboards, and supported Supabase authentication, databases and storage.",
+  "Built and operated multi-cloud pricing pipelines across 22 providers, with isolated ingestion, currency normalisation, stable identifiers and data-quality controls.",
+  "Developed live GPU availability tracking with approximately three-minute refreshes, containerised deployment and stock alerts.",
+  "Designed and evolved shared PostgreSQL/Supabase data models using migrations, materialised views, partitioning, row-level security and vector search.",
+  "Engineered Go services for sovereign Kubernetes, including secure secrets management, model-import GPU sizing, fleet lifecycle and tenant access controls.",
+  "Delivered customer portal capabilities for redeployment, build cancellation, Kubernetes upgrades and GitHub integration, supported by automated security and regression tests.",
+  "Built backend and AI capabilities for an infrastructure recommendation agent using LangGraph, multi-provider LLM routing, hybrid retrieval and live compute data.",
+  "Developed a guarded natural-language-to-SQL assistant, an AI model catalogue and internal infrastructure dashboards; improved dashboard latency through scheduled materialised views."
+] as const
+
+export const professionalCases = [
+  {
+    "title": "Multi-cloud pricing data platform",
+    "summary": "Unified heterogeneous cloud and GPU pricing into a consistent catalogue.",
+    "details": "Designed isolated provider ingestion, deterministic identifiers, currency normalisation and data-quality validation. Automated ingestion and monitoring across 22 cloud providers.",
+    "tags": [
+      "Python",
+      "PostgreSQL",
+      "Supabase",
+      "GitHub Actions"
+    ]
+  },
+  {
+    "title": "Live GPU availability",
+    "summary": "Made compute availability discoverable alongside pricing.",
+    "details": "Built a pluggable availability poller, containerised deployment, historical snapshots and stock notifications, with approximately three-minute refreshes.",
+    "tags": [
+      "Python",
+      "Docker",
+      "PostgreSQL",
+      "Next.js"
+    ]
+  },
+  {
+    "title": "Sovereign Kubernetes platform",
+    "summary": "Engineered secure cloud-native platform services and customer workflows.",
+    "details": "Developed Go control-plane capabilities for secrets management, deterministic GPU sizing, fleet lifecycle and tenant access. Implemented deployment and runtime workflows with automated tests.",
+    "tags": [
+      "Go",
+      "Kubernetes",
+      "gRPC",
+      "TypeScript"
+    ]
+  },
+  {
+    "title": "AI on live infrastructure data",
+    "summary": "Connected user requirements with current compute and model information.",
+    "details": "Built tool-calling backend capabilities with multi-provider LLM routing, hybrid retrieval and live-catalogue recommendations, alongside a guarded natural-language-to-SQL assistant.",
+    "tags": [
+      "FastAPI",
+      "LangGraph",
+      "LiteLLM",
+      "pgvector"
+    ]
+  },
+  {
+    "title": "Infrastructure dashboard performance",
+    "summary": "Improved responsiveness of historical pricing analytics.",
+    "details": "Moved expensive interactive aggregations into scheduled PostgreSQL materialised views, reducing dashboard query latency.",
+    "tags": [
+      "PostgreSQL",
+      "pg_cron",
+      "Flask",
+      "React"
+    ]
+  }
+] as const
+
+export const technicalSkills = [
+  "Go",
+  "Python",
+  "TypeScript",
+  "SQL",
+  "Kubernetes",
+  "GCP",
+  "Docker",
+  "Pulumi",
+  "Flux",
+  "Helm",
+  "gRPC/Connect",
+  "OpenTelemetry",
+  "GitHub Actions",
+  "PostgreSQL",
+  "Supabase",
+  "pgvector",
+  "ETL",
+  "LangGraph",
+  "LiteLLM",
+  "RAG",
+  "Hybrid retrieval",
+  "React",
+  "Next.js",
+  "FastAPI",
+  "Flask",
+  "Hono",
+  "Playwright",
+  "Vitest"
 ] as const
 
 export type Project = {

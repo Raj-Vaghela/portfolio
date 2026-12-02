@@ -5,7 +5,7 @@ import { ArrowRight, BriefcaseBusiness, ExternalLink, GraduationCap, LayoutGrid,
 import type { Ref } from "react"
 import { PortfolioCard } from "@/components/portfolio-card"
 import { ProfileLink, ProjectLinks, ProjectSourceStatus } from "@/components/profile-link"
-import { currentWork, profile, projects } from "@/lib/profile"
+import { currentWork, profile, projects, professionalCases, technicalSkills } from "@/lib/profile"
 import { raykdi } from "@/lib/freelance"
 
 interface PortfolioContentProps {
@@ -28,17 +28,13 @@ export function PortfolioContent({ onOpenProjectsModal, mobile = false, projects
                     </h2>
                     <PortfolioCard wallpaper={mobile} className="portfolio-about space-y-4">
                         <p className="dark:text-white text-gray-800 text-lg leading-relaxed">
-                            I&apos;m an <span className="dark:text-white text-black font-semibold">{profile.role} at {profile.employer}</span> and an MSc Advanced Computer Science graduate from the University of Leicester (Distinction),
-                            specializing in applied AI and Large Language Models.
+                            I&apos;m an <span className="dark:text-white text-black font-semibold">{profile.role} at {profile.employer}</span>, working across AI infrastructure, cloud-native platforms, data engineering and product development. I hold an MSc in Advanced Computer Science (Distinction) from the University of Leicester.
                         </p>
                         <p className="dark:text-white text-gray-900 text-base leading-relaxed">
-                            I build <span className="dark:text-white text-black font-medium">retrieval-augmented systems</span> with embeddings and pgvector,
-                            robust <span className="dark:text-white text-black font-medium">FastAPI/Node back ends</span>, and modern <span className="dark:text-white text-black font-medium">React/Next.js UIs</span>.
-                            I&apos;m comfortable with multimodal STT/TTS/OCR, function calling, and streaming UX. Strong in Python and
-                            software engineering fundamentals. I ship testable services with telemetry, retries, and graceful shutdowns.
+                            I build systems that make cloud and GPU compute discoverable, deployable and reliable: from multi-cloud data pipelines and PostgreSQL architecture to Go-based Kubernetes services and intelligent applications grounded in live infrastructure data.
                         </p>
                         <p className="dark:text-white text-gray-900 text-base leading-relaxed">
-                            At {profile.employer}, I build features across the frontend and backend, from interfaces to APIs, and review code with both teams.
+                            My approach combines end-to-end ownership, design documentation, automated testing and operational reliability.
                         </p>
 
                         <div className="portfolio-about-facts">
@@ -198,12 +194,36 @@ export function PortfolioContent({ onOpenProjectsModal, mobile = false, projects
                 </div>
             </section>
 
+            {/* Professional case studies */}
+            <section className="portfolio-content-section" id={idPrefix + "professional-work"}>
+                <div>
+                    <h2 className="portfolio-section-heading"><BriefcaseBusiness aria-hidden="true" /> Engineering case studies</h2>
+                    <p className="mb-4 text-sm dark:text-white/80 text-gray-800">Selected professional work at {profile.employer}.</p>
+                    <div className="portfolio-project-grid">
+                        {professionalCases.map(item => (
+                            <PortfolioCard wallpaper={mobile} key={item.title} className="flex h-full flex-col">
+                                <h3 className="text-xl font-semibold dark:text-white text-gray-900">{item.title}</h3>
+                                <p className="mt-2 text-sm font-medium dark:text-white text-gray-900">{item.summary}</p>
+                                <p className="mt-2 text-sm leading-relaxed dark:text-white/80 text-gray-800 mb-auto">{item.details}</p>
+                                <div className="mt-3 flex flex-wrap gap-1.5">{item.tags.map(tag => <span className="portfolio-tag" key={tag}>{tag}</span>)}</div>
+                            </PortfolioCard>
+                        ))}
+                    </div>
+                </div>
+            </section>
+            <section className="portfolio-content-section" id={idPrefix + "skills"}>
+                <div>
+                    <h2 className="portfolio-section-heading"><LayoutGrid aria-hidden="true" /> Technical skills</h2>
+                    <PortfolioCard wallpaper={mobile}><div className="flex flex-wrap gap-2">{technicalSkills.map(skill => <span key={skill} className="portfolio-tag">{skill}</span>)}</div></PortfolioCard>
+                </div>
+            </section>
+
             {/* Projects Section */}
             <section id={idPrefix + "projects"} className="portfolio-content-section">
                 <div>
                     <h2 className="portfolio-section-heading">
                         <LayoutGrid aria-hidden="true" />
-                        Project highlights
+                        Personal projects & freelance
                     </h2>
                     <div className="portfolio-content-stack">
                         <PortfolioCard wallpaper={mobile} className="portfolio-freelance-feature">
