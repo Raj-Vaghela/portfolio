@@ -8,6 +8,7 @@ import { Instrument_Serif, Press_Start_2P } from "next/font/google"
 import { Suspense } from "react"
 import { PortfolioTheme } from "@/components/portfolio-theme"
 import { profile } from "@/lib/profile"
+import "@fontsource/bricolage-grotesque/700.css"
 import "./globals.css"
 
 const instrumentSerif = Instrument_Serif({

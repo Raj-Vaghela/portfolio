@@ -1114,3 +1114,20 @@
   outline-offset: 3px;
 }
 .portfolio-drawer-toolbar > h2:focus { outline: none; }
+
+/* Brand: "Rooted" wordmark. Anything below the baseline is painted in the root colour. */
+:root { --rooted-root: #e2611b; --font-rooted: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif; }
+.rooted { position: relative; display: inline-block; font-family: var(--font-rooted); font-weight: 700; white-space: nowrap; }
+.rooted-base, .rooted-roots { white-space: nowrap; }
+.rooted-marker { display: inline-block; width: 0; height: 0; }
+.rooted-roots {
+  position: absolute;
+  inset: 0;
+  color: var(--rooted-root);
+  text-shadow: none;
+  pointer-events: none;
+  clip-path: inset(calc(var(--rooted-baseline, .8em) + .03em) 0 0 0);
+}
+.portfolio-wordmark--rooted { font-size: 1.2rem; font-weight: 700; letter-spacing: -.025em; line-height: 1; }
+.portfolio-name--rooted { font-weight: 700; letter-spacing: -.055em; }
+.portfolio-wallpaper-heading h1.portfolio-wallpaper-name--rooted { font-weight: 700; letter-spacing: -.055em; }

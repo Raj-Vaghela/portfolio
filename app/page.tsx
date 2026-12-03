@@ -12,6 +12,7 @@ import { PortfolioContent } from "@/components/portfolio-content"
 import { PortfolioWelcome } from "@/components/portfolio-welcome"
 import { ProfileImage } from "@/components/profile-image"
 import { ProjectsModal } from "@/components/projects-modal"
+import { RootedText } from "@/components/rooted-text"
 import { ThemeToggle } from "@/components/theme-toggle"
 import { profile } from "@/lib/profile"
 import { wallpaperShade } from "@/lib/wallpaper"
@@ -41,7 +42,7 @@ export default function Page() {
       <div className="portfolio-desktop-shell hidden lg:block">
         <header className="portfolio-toolbar glass-lens-host">
           <GlassOptics surface="pill" />
-          <a className="portfolio-wordmark" href="#home">Raj Vaghela</a>
+          <a className="portfolio-wordmark portfolio-wordmark--rooted" href="#home" aria-label="Raj Vaghela, home"><RootedText text="rajvaghela" /></a>
           <nav aria-label="Portfolio" className="portfolio-nav">
             <a href="#experience">Work</a>
             <a href="#projects">Projects</a>
@@ -54,7 +55,7 @@ export default function Page() {
           <section className="portfolio-hero" aria-labelledby="portfolio-name">
             <div>
               <p className="portfolio-kicker">{profile.role}</p>
-              <h1 id="portfolio-name" className="portfolio-name">Raj Vaghela</h1>
+              <h1 id="portfolio-name" className="portfolio-name portfolio-name--rooted"><RootedText text="Raj Vaghela" /></h1>
               <p className="portfolio-summary">{profile.summary}</p>
               <div className="portfolio-hero-actions">
                 <a className="portfolio-primary portfolio-glass-button portfolio-glass-button--blue" href="#projects"><GlassOptics surface="button" />Explore projects <ArrowDown size={17} aria-hidden="true" /></a>
@@ -87,7 +88,7 @@ export default function Page() {
 
         <div className="portfolio-wallpaper-heading">
           <p className="portfolio-wallpaper-role">{profile.role}</p>
-          <h1>Raj Vaghela</h1>
+          <h1 className="portfolio-wallpaper-name--rooted"><RootedText text="Raj Vaghela" /></h1>
         </div>
 
         <div className="portfolio-wallpaper-actions" aria-label="Quick actions">
