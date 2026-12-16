@@ -67,7 +67,7 @@ export default function Page() {
 
               <div className="portfolio-portrait-frame">
                 {/* Each layout downloads only its own copy of the photo (see ProfileImage). */}
-                <ProfileImage src={imageUrl} alt="Raj Vaghela" className="size-full" media="(min-width: 1024px)" sizes="(min-width: 1280px) 460px, 38vw" />
+                <ProfileImage src={imageUrl} alt="Raj Vaghela" className="size-full" media="(width >= 64rem)" sizes="(min-width: 1280px) 460px, 38vw" />
               </div>
             </section>
 
@@ -86,7 +86,7 @@ export default function Page() {
 
         <div className="portfolio-wallpaper lg:hidden">
           <div id="portfolio-mobile-photo" className="absolute inset-0">
-            <ProfileImage id="portfolio-mobile-portrait" src={imageUrl} alt="" className="size-full" media="(max-width: 1023px)" sizes="100vw" />
+            <ProfileImage id="portfolio-mobile-portrait" src={imageUrl} alt="" className="size-full" media="(width < 64rem)" sizes="100vw" />
             <div className="portfolio-wallpaper-shade" style={{ backgroundImage: wallpaperShade }} aria-hidden="true" />
           </div>
 

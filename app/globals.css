@@ -1216,7 +1216,7 @@
   .portfolio-notification-drawer, .portfolio-notification-overlay { animation-duration: 1ms !important; transition-duration: 1ms !important; }
 }
 
-@media (max-height: 520px) and (max-width: 1023px) {
+@media (height <= 520px) and (width < 64rem) {
   .portfolio-wallpaper-heading { top: 2.25rem; }
   .portfolio-wallpaper-heading h1 { font-size: clamp(2rem, 8vw, 3.5rem); }
   .portfolio-wallpaper-actions { bottom: calc(max(.5rem, env(safe-area-inset-bottom)) + 3.85rem); }

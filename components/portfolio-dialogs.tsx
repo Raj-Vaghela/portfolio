@@ -2,6 +2,7 @@
 
 import dynamic from "next/dynamic"
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react"
+import { LazyBoundary } from "@/components/lazy-boundary"
 import { PortfolioActionsProvider, type PortfolioActions, type PortfolioDialog } from "@/components/portfolio-actions"
 import { whenIdleAfterLoad } from "@/lib/idle"
 
@@ -54,6 +55,16 @@ export function PortfolioDialogs({ projects, children }: PortfolioDialogsProps) 
     preload,
   }), [returnFocus])
 
+  // A dialog that failed (see LazyBoundary) is unmounted; the page stays as it was.
+  const forget = (dialog: PortfolioDialog) => {
+    setActive((current) => current === dialog ? null : current)
+    setUsed((current) => {
+      const next = new Set(current)
+      next.delete(dialog)
+      return next
+    })
+  }
+
   const dialogProps = (dialog: PortfolioDialog): DialogProps => ({
     isOpen: active === dialog,
     onClose: () => setActive(null),
@@ -66,9 +77,9 @@ export function PortfolioDialogs({ projects, children }: PortfolioDialogsProps) 
   return (
     <PortfolioActionsProvider value={actions}>
       {children}
-      {used.has("contact") && <ContactModal {...dialogProps("contact")} />}
-      {used.has("chat") && <ChatModal {...dialogProps("chat")} />}
-      {used.has("projects") && <ProjectsModal {...dialogProps("projects")}>{projects}</ProjectsModal>}
+      {used.has("contact") && <LazyBoundary onError={() => forget("contact")}><ContactModal {...dialogProps("contact")} /></LazyBoundary>}
+      {used.has("chat") && <LazyBoundary onError={() => forget("chat")}><ChatModal {...dialogProps("chat")} /></LazyBoundary>}
+      {used.has("projects") && <LazyBoundary onError={() => forget("projects")}><ProjectsModal {...dialogProps("projects")}>{projects}</ProjectsModal></LazyBoundary>}
     </PortfolioActionsProvider>
   )
 }

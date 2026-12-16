@@ -44,7 +44,6 @@ export function DrawerSheet({
   projects,
 }: DrawerSheetProps) {
   const scroll = useRef<HTMLDivElement>(null)
-  const projectsTrigger = useRef<HTMLElement | null>(null)
   const savedScroll = useRef(0)
   const dialogs = usePortfolioActions()
 
@@ -61,7 +60,6 @@ export function DrawerSheet({
   const actions = useMemo<PortfolioActions>(() => ({
     open(dialog, trigger) {
       if (dialog !== "projects") return dialogs.open(dialog, trigger)
-      projectsTrigger.current = trigger ?? null
       savedScroll.current = scroll.current?.scrollTop ?? 0
       onShowProjectsChange(true)
       requestAnimationFrame(() => {
@@ -110,7 +108,9 @@ export function DrawerSheet({
                     onShowProjectsChange(false)
                     requestAnimationFrame(() => {
                       scroll.current?.scrollTo(0, savedScroll.current)
-                      const focusTarget = returnToTrigger ? projectsTrigger.current : headingRef.current
+                      // The portfolio view was remounted, so find its "View All Projects" button again.
+                      const trigger = scroll.current?.querySelector<HTMLElement>('[data-dialog="projects"]')
+                      const focusTarget = returnToTrigger ? trigger : headingRef.current
                       focusTarget?.focus({ preventScroll: true })
                     })
                   }}

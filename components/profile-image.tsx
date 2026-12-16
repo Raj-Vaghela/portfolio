@@ -30,9 +30,11 @@ export function ProfileImage({ src, id, alt, className, media, sizes }: ProfileI
   const hasError = !imageSrc || failedSrc === imageSrc
   const showPlaceholder = hasError || loadedSrc !== imageSrc
 
-  // The photo may finish loading before React hydrates, when onLoad has already fired.
+  // The photo may load, or fail, before React hydrates and its handlers exist.
   const checkLoaded = useCallback((image: HTMLImageElement | null) => {
-    if (image?.complete && image.naturalWidth > 0) setLoadedSrc(imageSrc)
+    if (!image?.complete) return
+    if (image.naturalWidth > 0) setLoadedSrc(imageSrc)
+    else setFailedSrc(imageSrc)
   }, [imageSrc])
 
   const { props: image } = getImageProps({ src: imageSrc || blankPixel, alt, fill: true, sizes, loading: "eager", fetchPriority: "high" })

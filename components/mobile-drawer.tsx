@@ -4,6 +4,7 @@ import { ChevronUp } from "lucide-react"
 import dynamic from "next/dynamic"
 import { useCallback, useEffect, useRef, useState, type PointerEvent, type ReactNode } from "react"
 import type { PullPhase } from "@/components/drawer-sheet"
+import { LazyBoundary } from "@/components/lazy-boundary"
 import { whenIdleAfterLoad } from "@/lib/idle"
 
 // The sheet (vaul, its glass rim and the drawer copy) is only needed on phones.
@@ -48,6 +49,13 @@ export function MobileDrawer({ content, projects }: MobileDrawerProps) {
   }, [])
 
   const clearLinkedSection = useCallback(() => setLinkedSection(null), [])
+  // The sheet failed (see LazyBoundary): close it and leave the page as it was.
+  const closeAfterFailure = useCallback(() => {
+    start.current = null
+    setPullPhase(null)
+    setIsOpen(false)
+    setHasOpened(false)
+  }, [])
   const openPortfolio = useCallback((phase: PullPhase | null = null) => {
     setLinkedSection(null)
     setShowProjects(false)
@@ -171,21 +179,23 @@ export function MobileDrawer({ content, projects }: MobileDrawerProps) {
       </button>
 
       {hasOpened && (
-        <DrawerSheet
-          open={isOpen}
-          onOpenChange={(open) => open ? openPortfolio() : setIsOpen(false)}
-          pullPhase={pullPhase}
-          drawerRef={attachDrawer}
-          headingRef={headingRef}
-          triggerRef={triggerRef}
-          keyboardNavigationRef={keyboardNavigationRef}
-          showProjects={showProjects}
-          onShowProjectsChange={setShowProjects}
-          linkedSection={linkedSection}
-          onLinkedSectionShown={clearLinkedSection}
-          content={content}
-          projects={projects}
-        />
+        <LazyBoundary onError={closeAfterFailure}>
+          <DrawerSheet
+            open={isOpen}
+            onOpenChange={(open) => open ? openPortfolio() : setIsOpen(false)}
+            pullPhase={pullPhase}
+            drawerRef={attachDrawer}
+            headingRef={headingRef}
+            triggerRef={triggerRef}
+            keyboardNavigationRef={keyboardNavigationRef}
+            showProjects={showProjects}
+            onShowProjectsChange={setShowProjects}
+            linkedSection={linkedSection}
+            onLinkedSectionShown={clearLinkedSection}
+            content={content}
+            projects={projects}
+          />
+        </LazyBoundary>
       )}
     </>
   )

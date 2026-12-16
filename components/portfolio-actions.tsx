@@ -32,6 +32,7 @@ export function DialogButton({ dialog, ...props }: DialogButtonProps) {
   return (
     <button
       type="button"
+      data-dialog={dialog}
       {...props}
       onPointerEnter={() => preload(dialog)}
       onFocus={() => preload(dialog)}
