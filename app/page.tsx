@@ -1,6 +1,7 @@
 import Link from "next/link"
 import { ArrowDown, FileText, Github, Linkedin, Mail, Sparkles } from "lucide-react"
 import type { ReactNode } from "react"
+import { Afterword } from "@/components/afterword"
 import { GlassOptics } from "@/components/glass-optics"
 import { GradientBackground } from "@/components/gradient-background"
 import { MobileDrawer } from "@/components/mobile-drawer"
@@ -14,8 +15,7 @@ import { ThemeToggle } from "@/components/theme-toggle"
 import { profile } from "@/lib/profile"
 import { wallpaperShade } from "@/lib/wallpaper"
 
-const github = "https://github.com/Raj-Vaghela"
-const linkedin = "https://linkedin.com/in/raj-vaghela"
+const { github, linkedin } = profile
 const imageUrl = process.env.NEXT_PUBLIC_IMAGE_URL || process.env.NEXT_PUBLIC_GOOGLE_DRIVE_IMAGE_URL || ""
 
 function WallpaperGlassIcon({ children }: { children: ReactNode }) {
@@ -74,6 +74,13 @@ export default function Page() {
             <div className="desktop-portfolio-content">
               <PortfolioContent />
             </div>
+
+            <Afterword className="portfolio-desktop-afterword" heading="h2">
+              <a href={github} target="_blank" rel="noreferrer">GitHub ↗</a>
+              <a href={linkedin} target="_blank" rel="noreferrer">LinkedIn ↗</a>
+              <a href={profile.resume} target="_blank" rel="noreferrer">CV ↗</a>
+              <a href="#top">Back to top ↑</a>
+            </Afterword>
           </div>
         </div>
 

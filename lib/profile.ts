@@ -8,6 +8,8 @@ export const profile = {
   email: "vaghela.raj2581@gmail.com",
   location: "Leicester, UK",
   resume: "/cv.pdf",
+  github: "https://github.com/Raj-Vaghela",
+  linkedin: "https://linkedin.com/in/raj-vaghela",
 } as const
 
 export const currentWork = [

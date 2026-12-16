@@ -528,7 +528,7 @@
 .desktop-portfolio-content {
   display: grid;
   gap: clamp(3rem, 6vw, 5.25rem);
-  padding: 2rem 0 6rem;
+  padding: 2rem 0 clamp(3rem, 6vw, 5.25rem);
 }
 .portfolio-section-heading {
   margin-bottom: 1.35rem;
@@ -962,6 +962,69 @@
 @media (prefers-reduced-motion: reduce) {
   .portfolio-finale-cta, .portfolio-finale-cta span:last-child { transition: none; }
 }
+
+/* Desktop afterword: the same closing scene, laid out for a wide screen.
+   It stays dark in both themes, like the mobile one, so the page ends on one deliberate note. */
+.portfolio-desktop-afterword {
+  --portfolio-accent: #a6ccff;
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  grid-template-rows: auto 1fr auto auto auto auto;
+  grid-template-areas:
+    "top top"
+    "heading ."
+    "heading message"
+    "heading cta"
+    "heading links"
+    "signoff signoff";
+  column-gap: clamp(2.5rem, 6vw, 6rem);
+  margin-bottom: 2rem;
+  padding: clamp(2.25rem, 4vw, 3.5rem) clamp(2.25rem, 4.5vw, 4rem) clamp(1.75rem, 3vw, 2.5rem);
+  overflow: hidden;
+  border: 1px solid rgb(150 180 215 / 27%);
+  border-radius: 2rem;
+  background: #101826;
+  box-shadow: inset 0 1px 0 rgb(210 234 255 / 16%), 0 24px 70px rgb(16 24 38 / 18%);
+  color: #f3f6fc;
+}
+.portfolio-desktop-afterword::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 97% 3%, rgb(142 189 231 / 12%), transparent 55%);
+}
+.portfolio-desktop-afterword .portfolio-finale-topline { grid-area: top; font-size: .68rem; }
+.portfolio-desktop-afterword h2 {
+  grid-area: heading;
+  margin-top: clamp(4.5rem, 9vw, 8rem);
+  font-size: clamp(3.4rem, 6vw, 5.6rem);
+  font-weight: 570;
+  letter-spacing: -.069em;
+  line-height: 1.02;
+  text-wrap: balance;
+}
+.portfolio-desktop-afterword h2 em {
+  font-family: var(--font-instrument-serif), Georgia, serif;
+  font-weight: 400;
+  color: #bad9fb;
+  letter-spacing: -.058em;
+}
+.portfolio-desktop-afterword .portfolio-finale-message { grid-area: message; margin-top: 0; font-size: 1rem; }
+.portfolio-desktop-afterword .portfolio-finale-cta { grid-area: cta; font-size: 1rem; }
+.portfolio-desktop-afterword .portfolio-finale-bottom { grid-area: links; justify-content: flex-start; gap: 1.6rem; }
+.portfolio-desktop-afterword .portfolio-finale-bottom a { font-size: .85rem; }
+.portfolio-desktop-afterword .portfolio-finale-signoff {
+  grid-area: signoff;
+  margin-top: clamp(3rem, 6vw, 4.5rem);
+  padding-top: 1.25rem;
+  border-top: 1px solid rgb(255 255 255 / 12%);
+}
+.portfolio-desktop-afterword .portfolio-finale-signoff span { font-size: .68rem; }
+.portfolio-desktop-afterword .portfolio-finale-signoff strong { font-size: 2.6rem; }
 
 .portfolio-modal {
   border: 1px solid var(--portfolio-line);

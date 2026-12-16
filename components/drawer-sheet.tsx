@@ -3,6 +3,7 @@
 import { ArrowLeft, X } from "lucide-react"
 import { useEffect, useMemo, useRef, type ReactNode, type RefObject } from "react"
 import { Drawer } from "vaul"
+import { Afterword } from "@/components/afterword"
 import { DrawerRim } from "@/components/drawer-rim"
 import { GlassOptics } from "@/components/glass-optics"
 import { PortfolioActionsProvider, usePortfolioActions, type PortfolioActions } from "@/components/portfolio-actions"
@@ -130,22 +131,10 @@ export function DrawerSheet({
             <PortfolioActionsProvider value={actions}>
               {showProjects ? projects : content}
             </PortfolioActionsProvider>
-            <footer className="portfolio-drawer-finale" aria-label="Afterword and contact">
-              <div className="portfolio-finale-topline"><span>AN AFTERWORD</span><span>RV / 01</span></div>
-              <h3>The next good idea<br />starts with <em>hello.</em></h3>
-              <p className="portfolio-finale-message">I build things, ask questions, and enjoy good conversations. Have one in mind?</p>
-              <a className="portfolio-finale-cta" href={`mailto:${profile.email}?subject=Hello%20Raj`}>
-                <span>Start a conversation</span><span aria-hidden="true">↗</span>
-              </a>
-              <nav className="portfolio-finale-bottom" aria-label="Closing links">
-                <a href="https://linkedin.com/in/raj-vaghela" target="_blank" rel="noreferrer">LinkedIn ↗</a>
-                <button type="button" onClick={() => scroll.current?.scrollTo({ top: 0, behavior: "smooth" })}>Back to top ↑</button>
-              </nav>
-              <div className="portfolio-finale-signoff">
-                <span>LEICESTER, UK</span>
-                <strong aria-label="Raj">raj.</strong>
-              </div>
-            </footer>
+            <Afterword className="portfolio-drawer-finale" heading="h3">
+              <a href={profile.linkedin} target="_blank" rel="noreferrer">LinkedIn ↗</a>
+              <button type="button" onClick={() => scroll.current?.scrollTo({ top: 0, behavior: "smooth" })}>Back to top ↑</button>
+            </Afterword>
           </div>
         </Drawer.Content>
       </Drawer.Portal>
