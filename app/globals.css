@@ -735,6 +735,47 @@
   from { transform: translate3d(0, var(--portfolio-pull-position), 0); }
   to { transform: translate3d(0, 100%, 0); }
 }
+/* Takes the drawer's place until its code has loaded (components/mobile-drawer.tsx),
+   so the first swipe on a slow connection still moves the drawer under the finger. */
+.portfolio-drawer-standin {
+  --portfolio-pull-position: max(0px, calc(100% - var(--portfolio-pull-distance, 0px)));
+  position: fixed;
+  z-index: 50;
+  inset: clamp(3.5rem, 9dvh, 5.5rem) 0 0;
+  width: min(100%, 36rem);
+  margin-inline: auto;
+  padding-top: .55rem;
+  border: 1px solid rgb(218 238 255 / 30%);
+  border-bottom: 0;
+  border-radius: 1.85rem 1.85rem 0 0;
+  background: rgb(16 20 28 / 38%);
+  box-shadow: inset 0 1px 1px rgb(206 237 255 / 26%);
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
+  backdrop-filter: blur(16px) saturate(150%);
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 650;
+  letter-spacing: -.02em;
+  line-height: 2.75rem;
+  text-align: center;
+  text-shadow: 0 1px 5px #000, 0 2px 14px #000;
+  pointer-events: none;
+  animation: portfolio-pull-open .5s cubic-bezier(.32, .72, 0, 1) both;
+}
+.portfolio-drawer-standin::before {
+  display: block;
+  width: 2.5rem;
+  height: .27rem;
+  margin: 0 auto .12rem;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 72%);
+  content: "";
+}
+.portfolio-drawer-standin[data-phase="tracking"] {
+  animation: none;
+  transform: translate3d(0, var(--portfolio-pull-position), 0);
+}
+.portfolio-drawer-standin[data-phase="returning"] { animation-name: portfolio-pull-close; }
 .portfolio-drawer-rim {
   position: absolute;
   inset: 0 0 auto;
@@ -1201,6 +1242,7 @@
   .portfolio-wallpaper .portfolio-wallpaper-control { -webkit-backdrop-filter: none; backdrop-filter: none; }
   .portfolio-drawer-rim canvas { display: none; }
   .portfolio-welcome { background: #1a2030; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .portfolio-drawer-standin { background: #1a1d24; -webkit-backdrop-filter: none; backdrop-filter: none; }
   .portfolio-glass-button.portfolio-glass-button--blue, .portfolio-glass-button.portfolio-glass-button--blue:hover { background: #064eaa; }
 }
 
@@ -1213,7 +1255,7 @@
     scale: none;
   }
   .portfolio-glass-button { transition: none; }
-  .portfolio-notification-drawer, .portfolio-notification-overlay { animation-duration: 1ms !important; transition-duration: 1ms !important; }
+  .portfolio-notification-drawer, .portfolio-notification-overlay, .portfolio-drawer-standin { animation-duration: 1ms !important; transition-duration: 1ms !important; }
 }
 
 @media (height <= 520px) and (width < 64rem) {
@@ -1221,7 +1263,7 @@
   .portfolio-wallpaper-heading h1 { font-size: clamp(2rem, 8vw, 3.5rem); }
   .portfolio-wallpaper-actions { bottom: calc(max(.5rem, env(safe-area-inset-bottom)) + 3.85rem); }
   .portfolio-wallpaper-hint { bottom: calc(max(.5rem, env(safe-area-inset-bottom)) + .6rem); }
-  .portfolio-notification-drawer { top: 1rem; }
+  .portfolio-notification-drawer, .portfolio-drawer-standin { top: 1rem; }
 }
 
 .portfolio-freelance-page { isolation: isolate; position: relative; background: var(--portfolio-paper); color: var(--portfolio-ink); }
