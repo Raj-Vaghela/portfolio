@@ -1114,3 +1114,5 @@
   outline-offset: 3px;
 }
 .portfolio-drawer-toolbar > h2:focus { outline: none; }
+/* The chat form draws a rounded ring with focus-within; a second outline on the field would show as a rectangle inside it. */
+.portfolio-chat-form input:focus-visible { outline: none; }
