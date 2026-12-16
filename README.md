@@ -21,7 +21,7 @@ The model receives recent chat turns and public portfolio facts. Chat history li
 
 - `lib/profile.ts`: current professional facts and selected projects. Used by the project views and profile guide.
 - `components/portfolio-content.tsx`: introduction, experience and education.
-- `public/cv.pdf`: public CV. This copy omits the phone number.
+- `public/Raj-Vaghela-CV.pdf`: public CV. This copy omits the phone number.
 - `public/skills.json`: visual skill marquee.
 - `app/layout.tsx`: page metadata, canonical URL and Person structured data.
 

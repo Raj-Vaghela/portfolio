@@ -63,7 +63,7 @@ export default function Page() {
               <div className="portfolio-portrait-actions" aria-label="Profile links">
                 <a className="portfolio-glass-button" href={github} target="_blank" rel="noreferrer" title="GitHub" aria-label="GitHub"><GlassOptics surface="button" /><Github size={17} aria-hidden="true" /></a>
                 <a className="portfolio-glass-button" href={linkedin} target="_blank" rel="noreferrer" title="LinkedIn" aria-label="LinkedIn"><GlassOptics surface="button" /><Linkedin size={17} aria-hidden="true" /></a>
-                <a className="portfolio-glass-button" href="/cv.pdf" target="_blank" rel="noreferrer"><GlassOptics surface="button" /><FileText size={17} aria-hidden="true" /> CV</a>
+                <a className="portfolio-glass-button" href={profile.resume} target="_blank" rel="noreferrer"><GlassOptics surface="button" /><FileText size={17} aria-hidden="true" /> CV</a>
                 <button className="portfolio-glass-button" onClick={() => setChatOpen(true)}><GlassOptics surface="button" /><Sparkles size={17} aria-hidden="true" /> Chat with AI</button>
               </div>
             </div>
@@ -94,7 +94,7 @@ export default function Page() {
           <button onClick={() => setContactOpen(true)}><WallpaperGlassIcon><Mail size={20} /></WallpaperGlassIcon><span>Contact</span></button>
           <button onClick={() => setChatOpen(true)}><WallpaperGlassIcon><Sparkles size={20} /></WallpaperGlassIcon><span>Chat with AI</span></button>
           <a href={linkedin} target="_blank" rel="noreferrer"><WallpaperGlassIcon><Linkedin size={20} /></WallpaperGlassIcon><span>LinkedIn</span></a>
-          <a href="/cv.pdf" target="_blank" rel="noreferrer"><WallpaperGlassIcon><FileText size={20} /></WallpaperGlassIcon><span>CV</span></a>
+          <a href={profile.resume} target="_blank" rel="noreferrer"><WallpaperGlassIcon><FileText size={20} /></WallpaperGlassIcon><span>CV</span></a>
         </div>
 
         <MobileDrawer />

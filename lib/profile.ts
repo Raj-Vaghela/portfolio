@@ -7,7 +7,7 @@ export const profile = {
   roleStart: "January 2026",
   email: "vaghela.raj2581@gmail.com",
   location: "Leicester, UK",
-  resume: "/cv.pdf",
+  resume: "/Raj-Vaghela-CV.pdf",
 } as const
 
 export const currentWork = [
