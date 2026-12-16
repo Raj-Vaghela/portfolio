@@ -1,20 +1,17 @@
-"use client"
-
 import Link from "next/link"
 import { ArrowRight, BriefcaseBusiness, ExternalLink, GraduationCap, LayoutGrid, UserRound } from "lucide-react"
-import type { Ref } from "react"
 import { PortfolioCard } from "@/components/portfolio-card"
+import { DialogButton } from "@/components/portfolio-actions"
 import { ProfileLink, ProjectLinks, ProjectSourceStatus } from "@/components/profile-link"
 import { currentWork, profile, projects, professionalCases, technicalSkills } from "@/lib/profile"
 import { raykdi } from "@/lib/freelance"
 
 interface PortfolioContentProps {
-    onOpenProjectsModal: () => void
+    /** Renders the copy shown inside the mobile drawer, over the wallpaper photo. */
     mobile?: boolean
-    projectsButtonRef?: Ref<HTMLButtonElement>
 }
 
-export function PortfolioContent({ onOpenProjectsModal, mobile = false, projectsButtonRef }: PortfolioContentProps) {
+export function PortfolioContent({ mobile = false }: PortfolioContentProps) {
     const idPrefix = mobile ? "mobile-" : ""
 
     return (
@@ -261,14 +258,10 @@ export function PortfolioContent({ onOpenProjectsModal, mobile = false, projects
 
                         {/* View All Button */}
                         <div className="flex justify-center pt-4">
-                            <button
-                                ref={projectsButtonRef}
-                                onClick={onOpenProjectsModal}
-                                className="portfolio-secondary"
-                            >
+                            <DialogButton dialog="projects" className="portfolio-secondary">
                                 <span className="dark:text-white text-gray-800 font-medium">View All Projects</span>
                                 <ExternalLink className="w-4 h-4 dark:text-white text-gray-800 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-                            </button>
+                            </DialogButton>
                         </div>
                     </div>
                 </div>

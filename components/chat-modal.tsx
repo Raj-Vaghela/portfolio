@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from "react"
 import type { FormEvent } from "react"
 import { chatLimits, type ChatLink, type ChatTurn } from "@/lib/chat"
 import { GlassOptics } from "@/components/glass-optics"
+import type { DialogProps } from "@/components/portfolio-dialogs"
 
 type DisplayTurn = ChatTurn & { links?: ChatLink[] }
 
@@ -15,12 +16,7 @@ const suggestedQuestions = [
   "Can Raj build a website for my business?",
 ]
 
-interface ChatModalProps {
-  isOpen: boolean
-  onClose: () => void
-}
-
-export function ChatModal({ isOpen, onClose }: ChatModalProps) {
+export function ChatModal({ isOpen, onClose, onCloseAutoFocus }: DialogProps) {
   const [messages, setMessages] = useState<DisplayTurn[]>([])
   const [input, setInput] = useState("")
   const [pending, setPending] = useState(false)
@@ -115,6 +111,7 @@ export function ChatModal({ isOpen, onClose }: ChatModalProps) {
         <Dialog.Content
           ref={setDialog}
           className="portfolio-modal portfolio-chat fixed inset-x-3 z-[100] mx-auto flex max-w-xl -translate-y-1/2 flex-col overflow-hidden rounded-[2rem] text-slate-900 dark:text-slate-50"
+          onCloseAutoFocus={onCloseAutoFocus}
           onOpenAutoFocus={(event) => {
             event.preventDefault()
             if (window.matchMedia("(pointer: coarse)").matches) titleRef.current?.focus({ preventScroll: true })

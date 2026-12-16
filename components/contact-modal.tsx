@@ -3,18 +3,14 @@
 import { X, Mail, Phone, MapPin, Linkedin, Github } from "lucide-react"
 import * as Dialog from "@radix-ui/react-dialog"
 import { Button } from "@/components/ui/button"
+import type { DialogProps } from "@/components/portfolio-dialogs"
 
-interface ContactModalProps {
-  isOpen: boolean
-  onClose: () => void
-}
-
-export function ContactModal({ isOpen, onClose }: ContactModalProps) {
+export function ContactModal({ isOpen, onClose, onCloseAutoFocus }: DialogProps) {
   return (
     <Dialog.Root open={isOpen} onOpenChange={(open) => { if (!open) onClose() }}>
       <Dialog.Portal>
         <Dialog.Overlay className="portfolio-dialog-overlay" />
-        <Dialog.Content className="portfolio-modal fixed top-1/2 left-1/2 z-[90] max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-md -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-[2rem] p-6 sm:p-8">
+        <Dialog.Content onCloseAutoFocus={onCloseAutoFocus} className="portfolio-modal fixed top-1/2 left-1/2 z-[90] max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-md -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-[2rem] p-6 sm:p-8">
           <Dialog.Close asChild>
             <Button variant="ghost" size="icon" aria-label="Close contact details" className="absolute top-4 right-4 rounded-full">
               <X className="size-5" aria-hidden="true" />

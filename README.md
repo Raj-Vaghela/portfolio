@@ -9,7 +9,7 @@ npm ci
 npm run dev
 ```
 
-Open http://localhost:3000. Run `npm run lint`, `npx tsc --noEmit` and `npm run build` before publishing.
+Open http://localhost:3000. Run `npm run lint`, `npm run typecheck` and `npm run build` before publishing.
 
 ## Portfolio chat
 
@@ -17,12 +17,20 @@ The chat calls Vercel AI Gateway from the server. Vercel deployments can use pro
 
 The model receives recent chat turns and public portfolio facts. Chat history lives in the open page, and the app does not save it. The server bounds input, output and model calls per warm instance.
 
+## How the page loads
+
+The home page is a Server Component and is prerendered as static HTML. Only the parts that need the browser ship JavaScript:
+
+- `components/portfolio-dialogs.tsx`: the contact, chat and projects dialogs. Their code loads when the browser is idle after the page has loaded, or earlier when a visitor points at or focuses a button that opens one (`DialogButton` in `components/portfolio-actions.tsx`).
+- `components/mobile-drawer.tsx`: the phone layout's swipe gesture. The drawer itself (`components/drawer-sheet.tsx`) loads in the background on phones only.
+- `components/glass-optics.tsx`: the refraction effect. The server renders a CSS version of the glass. `lib/glass-scheduler.ts` starts the real effect after the load event, one surface per idle period, visible surfaces first. Surfaces in the hidden layout never start.
+- `components/profile-image.tsx`: the portrait. Each layout preloads and downloads only its own copy, and the photo is never hidden while JavaScript loads.
+
 ## Content
 
 - `lib/profile.ts`: current professional facts and selected projects. Used by the project views and profile guide.
 - `components/portfolio-content.tsx`: introduction, experience and education.
 - `public/cv.pdf`: public CV. This copy omits the phone number.
-- `public/skills.json`: visual skill marquee.
 - `app/layout.tsx`: page metadata, canonical URL and Person structured data.
 
 Set `NEXT_PUBLIC_IMAGE_URL` to the existing profile image URL. The legacy `NEXT_PUBLIC_GOOGLE_DRIVE_IMAGE_URL` is also supported. If no image is configured, initials are shown. CV links use the bundled PDF; the legacy external resume URL no longer overrides it.

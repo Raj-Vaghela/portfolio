@@ -1,88 +1,137 @@
 "use client"
 
-import { ArrowLeft, ChevronUp, X } from "lucide-react"
-import { useCallback, useEffect, useRef, useState, type PointerEvent } from "react"
-import { Drawer } from "vaul"
-import { DrawerRim } from "./drawer-rim"
-import { GlassOptics } from "./glass-optics"
-import { PortfolioContent } from "./portfolio-content"
-import { ProjectDetails } from "./projects-modal"
-import { profile } from "@/lib/profile"
+import { ChevronUp } from "lucide-react"
+import dynamic from "next/dynamic"
+import { useCallback, useEffect, useRef, useState, type PointerEvent, type ReactNode } from "react"
+import type { PullPhase } from "@/components/drawer-sheet"
+import { LazyBoundary } from "@/components/lazy-boundary"
+import { whenIdleAfterLoad } from "@/lib/idle"
+
+// The sheet (vaul, its glass rim and the drawer copy) is only needed on phones.
+// It is fetched in the background once the page has loaded, or on first touch.
+// Until it arrives, a CSS stand-in follows the finger (see below).
+let sheetModule: Promise<typeof import("@/components/drawer-sheet")> | undefined
+const loadSheet = () => (sheetModule ??= import("@/components/drawer-sheet"))
+const DrawerSheet = dynamic(() => loadSheet().then((module) => module.DrawerSheet), { ssr: false })
+
+// Far enough that the sheet starts fully open, where the stand-in left off.
+const fullyOpen = 100_000
 
 const sectionLinks = new Set(["experience", "projects", "education"])
-type PullPhase = "tracking" | "settling" | "returning"
+const desktopLayout = "(min-width: 64rem)"
 type PullGesture = { id: number; x: number; y: number; time: number; tracking: boolean }
 
-export function MobileDrawer() {
+interface MobileDrawerProps {
+  /** Server-rendered portfolio copy for the drawer. */
+  content: ReactNode
+  /** Server-rendered project list for the drawer's "All projects" view. */
+  projects: ReactNode
+}
+
+export function MobileDrawer({ content, projects }: MobileDrawerProps) {
   const [isOpen, setIsOpen] = useState(false)
+  const [hasOpened, setHasOpened] = useState(false)
   const [showProjects, setShowProjects] = useState(false)
   const [linkedSection, setLinkedSection] = useState<string | null>(null)
   const [pullPhase, setPullPhase] = useState<PullPhase | null>(null)
+  const [sheetLoaded, setSheetLoaded] = useState(false)
   const start = useRef<PullGesture | null>(null)
   const pullDistance = useRef(0)
   const drawer = useRef<HTMLDivElement | null>(null)
   const gestureSurface = useRef<HTMLDivElement>(null)
+  const standIn = useRef<HTMLDivElement>(null)
+  const triggerRef = useRef<HTMLButtonElement>(null)
+  const headingRef = useRef<HTMLHeadingElement>(null)
   const didSwipe = useRef(false)
-  const keyboardNavigation = useRef(false)
-  const scroll = useRef<HTMLDivElement>(null)
-  const projectsTrigger = useRef<HTMLButtonElement | null>(null)
-  const projectsHeading = useRef<HTMLHeadingElement>(null)
-  const savedScroll = useRef(0)
+  const keyboardNavigationRef = useRef(false)
   const attachDrawer = useCallback((element: HTMLDivElement | null) => {
     drawer.current = element
     element?.style.setProperty("--portfolio-pull-distance", `${pullDistance.current}px`)
   }, [])
 
+  // The sheet reads the distance from its own element (it is portalled);
+  // the stand-in inherits it from the wallpaper.
+  const setPullDistance = useCallback((distance: number) => {
+    pullDistance.current = distance
+    drawer.current?.style.setProperty("--portfolio-pull-distance", `${distance}px`)
+    gestureSurface.current?.parentElement?.style.setProperty("--portfolio-pull-distance", `${distance}px`)
+  }, [])
+
+  // Once the sheet's code is here it replaces the stand-in. If the stand-in is
+  // already holding the drawer open, the sheet takes over in place rather than
+  // sliding in a second time.
+  const markSheetLoaded = useCallback(() => {
+    const phase = standIn.current?.dataset.phase
+    if (phase === "opening" || phase === "settling") {
+      setPullDistance(fullyOpen)
+      setPullPhase("settling")
+    }
+    setSheetLoaded(true)
+  }, [setPullDistance])
+  const fetchSheet = useCallback(() => {
+    loadSheet().then(markSheetLoaded, () => {
+      // LazyBoundary handles the failure when the sheet renders.
+    })
+  }, [markSheetLoaded])
+
+  const clearLinkedSection = useCallback(() => setLinkedSection(null), [])
+  // The sheet failed (see LazyBoundary): close it and leave the page as it was.
+  const closeAfterFailure = useCallback(() => {
+    start.current = null
+    setPullPhase(null)
+    setIsOpen(false)
+    setHasOpened(false)
+  }, [])
+  const openPortfolio = useCallback((phase: PullPhase | null = null) => {
+    if (phase !== "tracking") setPullDistance(0)
+    setLinkedSection(null)
+    setShowProjects(false)
+    setPullPhase(phase)
+    setHasOpened(true)
+    setIsOpen(true)
+  }, [setPullDistance])
+
   useEffect(() => {
-    const media = window.matchMedia("(min-width: 64rem)")
+    if (isOpen && !sheetLoaded) fetchSheet()
+  }, [isOpen, sheetLoaded, fetchSheet])
+
+  useEffect(() => {
+    const media = window.matchMedia(desktopLayout)
+    let cancelPreload = media.matches ? () => {} : whenIdleAfterLoad(fetchSheet)
+
     function openLinkedSection() {
       if (media.matches) return
       const section = window.location.hash.slice(1)
       if (!sectionLinks.has(section)) return
+      openPortfolio()
       setLinkedSection(section)
-      setShowProjects(false)
-      setPullPhase(null)
-      setIsOpen(true)
     }
     function handleLayoutChange() {
       if (media.matches) {
         start.current = null
         setPullPhase(null)
         setIsOpen(false)
+      } else {
+        cancelPreload = whenIdleAfterLoad(fetchSheet)
+        openLinkedSection()
       }
-      else openLinkedSection()
     }
     const frame = requestAnimationFrame(openLinkedSection)
     window.addEventListener("hashchange", openLinkedSection)
     media.addEventListener("change", handleLayoutChange)
     return () => {
       cancelAnimationFrame(frame)
+      cancelPreload()
       window.removeEventListener("hashchange", openLinkedSection)
       media.removeEventListener("change", handleLayoutChange)
     }
-  }, [])
-
-  useEffect(() => {
-    if (!isOpen || !linkedSection || showProjects) return
-    const frame = requestAnimationFrame(() => {
-      const section = document.getElementById("mobile-" + linkedSection)
-      section?.scrollIntoView({ block: "start" })
-      setLinkedSection(null)
-    })
-    return () => cancelAnimationFrame(frame)
-  }, [isOpen, linkedSection, showProjects])
-
-  function openPortfolio(phase: PullPhase | null = null) {
-    setLinkedSection(null)
-    setShowProjects(false)
-    setPullPhase(phase)
-    setIsOpen(true)
-  }
+  }, [openPortfolio, fetchSheet])
 
   function startGesture(event: PointerEvent<HTMLElement>) {
     if (!event.isPrimary || event.button !== 0) return
+    fetchSheet()
     didSwipe.current = false
-    keyboardNavigation.current = false
+    keyboardNavigationRef.current = false
     start.current = { id: event.pointerId, x: event.clientX, y: event.clientY, time: event.timeStamp, tracking: false }
     event.currentTarget.setPointerCapture(event.pointerId)
   }
@@ -97,8 +146,7 @@ export function MobileDrawer() {
       didSwipe.current = true
       openPortfolio("tracking")
     }
-    pullDistance.current = Math.max(0, distance - 5)
-    drawer.current?.style.setProperty("--portfolio-pull-distance", `${pullDistance.current}px`)
+    setPullDistance(Math.max(0, distance - 5))
     const exitDistance = Math.max(120, Math.min(240, window.innerHeight * .33))
     const progress = Math.min(1, pullDistance.current / exitDistance)
     gestureSurface.current?.parentElement?.style.setProperty("--portfolio-pull-progress", String(progress))
@@ -113,7 +161,7 @@ export function MobileDrawer() {
     const quickFlick = distance >= 45 && event.timeStamp - gesture.time < 220
     if (distance >= 72 || quickFlick) {
       setPullPhase("settling")
-      requestAnimationFrame(() => projectsHeading.current?.focus({ preventScroll: true }))
+      requestAnimationFrame(() => headingRef.current?.focus({ preventScroll: true }))
     } else {
       setPullPhase("returning")
       setIsOpen(false)
@@ -130,122 +178,61 @@ export function MobileDrawer() {
     }
   }
 
-  return (
-    <Drawer.Root open={isOpen} onOpenChange={(open) => open ? openPortfolio() : setIsOpen(false)} autoFocus>
-      <div
-        ref={gestureSurface}
-        className="absolute inset-0 touch-none"
-        aria-hidden="true"
-        onPointerDown={startGesture}
-        onPointerMove={followGesture}
-        onPointerUp={finishGesture}
-        onPointerCancel={cancelGesture}
-        onLostPointerCapture={cancelGesture}
-      />
+  const gestureHandlers = {
+    onPointerDown: startGesture,
+    onPointerMove: followGesture,
+    onPointerUp: finishGesture,
+    onPointerCancel: cancelGesture,
+    onLostPointerCapture: cancelGesture,
+  }
 
-      <Drawer.Trigger
+  return (
+    <>
+      <div ref={gestureSurface} className="absolute inset-0 touch-none" aria-hidden="true" {...gestureHandlers} />
+
+      <button
+        ref={triggerRef}
+        type="button"
         className="portfolio-wallpaper-hint"
+        aria-haspopup="dialog"
+        aria-expanded={isOpen}
         data-pull-tracking={pullPhase === "tracking" || undefined}
-        onPointerDown={startGesture}
-        onPointerMove={followGesture}
-        onPointerUp={finishGesture}
-        onPointerCancel={cancelGesture}
-        onLostPointerCapture={cancelGesture}
+        {...gestureHandlers}
         onClick={(event) => {
-          keyboardNavigation.current = event.detail === 0
-          if (event.detail > 0 && didSwipe.current) event.preventDefault()
+          keyboardNavigationRef.current = event.detail === 0
+          if (event.detail > 0 && didSwipe.current) return
+          openPortfolio()
         }}
       >
         <ChevronUp size={19} aria-hidden="true" />
         <span>Swipe up to explore<span className="sr-only"> the portfolio</span></span>
-      </Drawer.Trigger>
+      </button>
 
-      <Drawer.Portal>
-        <Drawer.Overlay
-          className="portfolio-notification-overlay"
-          onPointerDown={() => { keyboardNavigation.current = false }}
-        />
-        <Drawer.Content
-          ref={attachDrawer}
-          className="portfolio-notification-drawer"
-          data-pull-phase={pullPhase ?? undefined}
-          onPointerDownCapture={() => { keyboardNavigation.current = false }}
-          onKeyDownCapture={() => { keyboardNavigation.current = true }}
-          onOpenAutoFocus={(event) => {
-            event.preventDefault()
-            if (!start.current?.tracking) projectsHeading.current?.focus({ preventScroll: true })
-          }}
-          onCloseAutoFocus={(event) => {
-            if (!keyboardNavigation.current) event.preventDefault()
-          }}
-        >
-          <DrawerRim />
-          <div className="portfolio-drawer-header">
-            <Drawer.Handle className="portfolio-drawer-handle" />
-            <div className="portfolio-drawer-toolbar">
-              <Drawer.Title ref={projectsHeading} tabIndex={-1}>{showProjects ? "All projects" : "Portfolio"}</Drawer.Title>
-              {showProjects && (
-                <button
-                  className="portfolio-drawer-back portfolio-glass-button"
-                  aria-label="Back to portfolio"
-                  onClick={(event) => {
-                    const returnToTrigger = event.detail === 0
-                    setShowProjects(false)
-                    requestAnimationFrame(() => {
-                      scroll.current?.scrollTo(0, savedScroll.current)
-                      const focusTarget = returnToTrigger ? projectsTrigger.current : projectsHeading.current
-                      focusTarget?.focus({ preventScroll: true })
-                    })
-                  }}
-                >
-                  <GlassOptics surface="photoButton" backdropSelector="#portfolio-mobile-portrait" />
-                  <ArrowLeft size={19} aria-hidden="true" />
-                </button>
-              )}
-              <Drawer.Close className="portfolio-drawer-close portfolio-glass-button" aria-label="Close portfolio">
-                <GlassOptics surface="photoButton" backdropSelector="#portfolio-mobile-portrait" />
-                <X size={18} aria-hidden="true" />
-              </Drawer.Close>
-            </div>
-            <Drawer.Description className="sr-only">Raj Vaghela’s work, projects, education and background.</Drawer.Description>
-          </div>
+      {!sheetLoaded && (isOpen || pullPhase === "returning") && (
+        <div ref={standIn} className="portfolio-drawer-standin" data-phase={pullPhase ?? "opening"} aria-hidden="true">
+          <span>Portfolio</span>
+        </div>
+      )}
 
-          <div ref={scroll} className="portfolio-notification-scroll" onScroll={(event) => { event.currentTarget.dataset.scrolled = event.currentTarget.scrollTop > 12 ? "true" : "false" }}>
-            {showProjects ? (
-              <ProjectDetails wallpaper />
-            ) : (
-              <PortfolioContent
-                mobile
-                projectsButtonRef={projectsTrigger}
-                onOpenProjectsModal={() => {
-                  savedScroll.current = scroll.current?.scrollTop ?? 0
-                  setShowProjects(true)
-                  requestAnimationFrame(() => {
-                    scroll.current?.scrollTo(0, 0)
-                    projectsHeading.current?.focus({ preventScroll: true })
-                  })
-                }}
-              />
-            )}
-            <footer className="portfolio-drawer-finale" aria-label="Afterword and contact">
-              <div className="portfolio-finale-topline"><span>AN AFTERWORD</span><span>RV / 01</span></div>
-              <h3>The next good idea<br />starts with <em>hello.</em></h3>
-              <p className="portfolio-finale-message">I build things, ask questions, and enjoy good conversations. Have one in mind?</p>
-              <a className="portfolio-finale-cta" href={`mailto:${profile.email}?subject=Hello%20Raj`}>
-                <span>Start a conversation</span><span aria-hidden="true">↗</span>
-              </a>
-              <nav className="portfolio-finale-bottom" aria-label="Closing links">
-                <a href="https://linkedin.com/in/raj-vaghela" target="_blank" rel="noreferrer">LinkedIn ↗</a>
-                <button type="button" onClick={() => scroll.current?.scrollTo({ top: 0, behavior: "smooth" })}>Back to top ↑</button>
-              </nav>
-              <div className="portfolio-finale-signoff">
-                <span>LEICESTER, UK</span>
-                <strong aria-label="Raj">raj.</strong>
-              </div>
-            </footer>
-          </div>
-        </Drawer.Content>
-      </Drawer.Portal>
-    </Drawer.Root>
+      {hasOpened && (
+        <LazyBoundary onError={closeAfterFailure}>
+          <DrawerSheet
+            open={isOpen}
+            onOpenChange={(open) => open ? openPortfolio() : setIsOpen(false)}
+            pullPhase={pullPhase}
+            drawerRef={attachDrawer}
+            headingRef={headingRef}
+            triggerRef={triggerRef}
+            keyboardNavigationRef={keyboardNavigationRef}
+            showProjects={showProjects}
+            onShowProjectsChange={setShowProjects}
+            linkedSection={linkedSection}
+            onLinkedSectionShown={clearLinkedSection}
+            content={content}
+            projects={projects}
+          />
+        </LazyBoundary>
+      )}
+    </>
   )
 }

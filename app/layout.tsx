@@ -1,27 +1,21 @@
 import type React from "react"
 import type { Metadata, Viewport } from "next"
 import { GeistSans } from "geist/font/sans"
-import { GeistMono } from "geist/font/mono"
 import { Analytics } from "@vercel/analytics/next"
 import { SpeedInsights } from "@vercel/speed-insights/next"
-import { Instrument_Serif, Press_Start_2P } from "next/font/google"
-import { Suspense } from "react"
+import { Instrument_Serif } from "next/font/google"
 import { PortfolioTheme } from "@/components/portfolio-theme"
 import { profile } from "@/lib/profile"
 import "./globals.css"
 
+// Used only for accents below the fold (drawer sign-off, photo placeholder), so
+// it is not preloaded and does not compete with the first paint.
 const instrumentSerif = Instrument_Serif({
   subsets: ["latin"],
   display: "swap",
   variable: "--font-instrument-serif",
   weight: "400",
-})
-
-const pressStart2P = Press_Start_2P({
-  subsets: ["latin"],
-  display: "swap",
-  variable: "--font-press-start",
-  weight: "400",
+  preload: false,
 })
 
 export const metadata: Metadata = {
@@ -50,10 +44,10 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" className={`${instrumentSerif.variable} ${pressStart2P.variable} antialiased`} suppressHydrationWarning>
-      <body className={`font-sans ${GeistSans.variable} ${GeistMono.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${instrumentSerif.variable} antialiased`} suppressHydrationWarning>
+      <body className={`font-sans ${GeistSans.variable}`} suppressHydrationWarning>
         <PortfolioTheme>
-        <Suspense fallback={null}>{children}</Suspense>
+        {children}
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
           "@context": "https://schema.org",
           "@type": "Person",

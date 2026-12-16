@@ -69,7 +69,6 @@ function highlightRim(ctx: CanvasRenderingContext2D, width: number, radius: numb
   topLight.addColorStop(1, "rgba(215,235,255,.52)")
 
   function line(inset: number) {
-    const r = Math.max(2, radius - inset)
     ctx.beginPath()
     ctx.moveTo(inset, radius + 15)
     ctx.lineTo(inset, radius)
