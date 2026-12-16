@@ -12,6 +12,19 @@ function isChunkLoadError(error: unknown) {
   return error instanceof Error && (error.name === "ChunkLoadError" || error.message.startsWith("Failed to load chunk"))
 }
 
+// Records a reload unless one happened in the last 30 seconds. Without storage
+// (blocked by the browser) a loop cannot be ruled out, so no reload happens.
+function claimReload() {
+  try {
+    const reloadedAt = Number(sessionStorage.getItem(reloadedAtKey))
+    if (Date.now() - reloadedAt < reloadInterval) return false
+    sessionStorage.setItem(reloadedAtKey, String(Date.now()))
+    return true
+  } catch {
+    return false
+  }
+}
+
 interface LazyBoundaryProps {
   children: ReactNode
   /** Called in place of an error screen, to close the part that failed. */
@@ -34,9 +47,7 @@ export class LazyBoundary extends Component<LazyBoundaryProps, { failed: boolean
   }
 
   componentDidCatch(error: unknown) {
-    const reloadedAt = Number(sessionStorage.getItem(reloadedAtKey))
-    if (isChunkLoadError(error) && Date.now() - reloadedAt >= reloadInterval) {
-      sessionStorage.setItem(reloadedAtKey, String(Date.now()))
+    if (isChunkLoadError(error) && claimReload()) {
       window.location.reload()
       return
     }
