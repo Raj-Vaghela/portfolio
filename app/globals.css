@@ -1,5 +1,4 @@
 @import "tailwindcss";
-@import "tw-animate-css";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -81,7 +80,6 @@
 
 @theme inline {
   --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
   --font-serif: var(--font-instrument-serif);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -276,6 +274,45 @@
     z-index: -1;
     border-radius: inherit;
     pointer-events: none;
+  }
+
+  /* Server-rendered stand-in for the refraction layer (components/glass-optics.tsx).
+     It mirrors simple-liquid-glass's first frame, so the hand-over is invisible. */
+  .glass-optics-fallback {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    border-radius: var(--glass-radius);
+    background: var(--glass-tint-light);
+    -webkit-backdrop-filter: blur(8px) saturate(180%);
+    backdrop-filter: blur(8px) saturate(180%);
+    box-shadow:
+      0 10px 30px rgb(0 0 0 / 20%),
+      inset 0 1px 1px rgb(255 255 255 / 75%),
+      inset 0 -2px 3px rgb(255 255 255 / 10%),
+      inset 0 0 0 1px rgb(255 255 255 / 22%);
+  }
+
+  .dark .glass-optics-fallback {
+    background: var(--glass-tint-dark);
+  }
+
+  .glass-optics-fallback[data-rim]::after {
+    --glass-rim: var(--glass-rim-light);
+    position: absolute;
+    inset: 0;
+    border: 1px solid transparent;
+    border-radius: inherit;
+    background: linear-gradient(315deg, var(--glass-rim) 0%, rgb(120 120 120 / 0) 30%, rgb(120 120 120 / 0) 70%, var(--glass-rim) 100%) border-box;
+    -webkit-mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+    mask-composite: exclude;
+    content: "";
+  }
+
+  .dark .glass-optics-fallback[data-rim]::after {
+    --glass-rim: var(--glass-rim-dark);
   }
 
   .glass-window-rim {
@@ -1114,3 +1151,19 @@
   outline-offset: 3px;
 }
 .portfolio-drawer-toolbar > h2:focus { outline: none; }
+
+/* Placeholder behind the profile photo (components/profile-image.tsx) */
+.profile-image-blob { animation: profile-image-blob 7s infinite; }
+.profile-image-shimmer { animation: profile-image-shimmer 2s infinite; }
+@keyframes profile-image-blob {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(30px, -50px) scale(1.1); }
+  66% { transform: translate(-20px, 20px) scale(.9); }
+}
+@keyframes profile-image-shimmer {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(100%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .profile-image-blob, .profile-image-shimmer { animation: none; }
+}
