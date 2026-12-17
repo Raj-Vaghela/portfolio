@@ -13,7 +13,7 @@ Open http://localhost:3000. Run `npm run lint`, `npm run typecheck` and `npm run
 
 ## Portfolio chat
 
-The chat calls Vercel AI Gateway from the server. Vercel deployments can use project OIDC. For local development, use a Vercel development token or set `AI_GATEWAY_API_KEY` in `.env.local`. The optional `PORTFOLIO_CHAT_MODEL` setting overrides the default Gateway model, `google/gemini-2.5-flash-lite`.
+The chat calls Vercel AI Gateway from the server. Vercel deployments can use project OIDC. For local development, use a Vercel development token or set `AI_GATEWAY_API_KEY` in `.env.local`. The default model is `google/gemini-2.5-flash`, and the Gateway falls back to `google/gemini-2.5-flash-lite` if it fails. The optional `PORTFOLIO_CHAT_MODEL` setting overrides the default.
 
 The model receives recent chat turns and public portfolio facts. Chat history lives in the open page, and the app does not save it. The server bounds input, output and model calls per warm instance.
 
