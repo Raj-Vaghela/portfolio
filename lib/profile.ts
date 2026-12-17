@@ -111,6 +111,91 @@ export const technicalSkills = [
   "Vitest"
 ] as const
 
+export type EarlierRole = {
+  company: string
+  companyLinkedIn: string
+  role: string
+  dates: string
+  location?: string
+  programme?: string
+  highlights: string[]
+}
+
+export const earlierRoles: EarlierRole[] = [
+  {
+    company: "IBM",
+    companyLinkedIn: "https://www.linkedin.com/company/ibm/",
+    role: "Virtual Intern",
+    dates: "Jun 2023 – Jul 2023",
+    highlights: [
+      "Prototyped data cleaning & visualisation in Python, cutting exploratory cycle time by ~30% on sample datasets.",
+      "Evaluated classical ML models (precision/recall/AUC) and documented trade-offs for baseline selection.",
+      "Automated preprocessing (imputation/encoding/scaling) into reusable snippets for consistency across notebooks.",
+    ],
+  },
+  {
+    company: "Microsoft",
+    companyLinkedIn: "https://www.linkedin.com/company/microsoft/",
+    role: "Virtual Intern",
+    dates: "Apr 2023 – Jun 2023",
+    programme: "AICTE approved Virtual Internship under the Future Ready Talent initiative",
+    highlights: [
+      "Explored Azure (Static Web Apps, Front Door, CDN) and deployed sample apps with CI/CD from GitHub (100% green builds).",
+      "Practised Git/GitHub workflows (branching, PR reviews, issues), reducing merge conflicts on small team projects.",
+      "Built mini-demos connecting Azure front ends to simple APIs with notes on cost, latency, reliability trade-offs.",
+    ],
+  },
+  {
+    company: "Direction Infosystems",
+    companyLinkedIn: "https://in.linkedin.com/company/direction-infosystems",
+    role: "Intern",
+    dates: "Jan 2023 – Apr 2023",
+    location: "Bardoli",
+    highlights: [
+      "Built and maintained websites using PHP, Laravel, MySQL, Bootstrap, and jQuery in a team setting.",
+      "Assisted in UI design and code deployment, ensuring smooth handover and compatibility with in-house tools.",
+    ],
+  },
+  {
+    company: "Elsner Technologies Pvt. Ltd.",
+    companyLinkedIn: "https://uk.linkedin.com/company/elsner-technology-pvt--ltd-",
+    role: "Summer Internship",
+    dates: "Jun 2022 – Jul 2022",
+    location: "Ahmedabad",
+    highlights: [
+      "Developed a basic Android-based To-Do list app using Java.",
+      "Completed foundational coding tasks while gaining exposure to agile teamwork and app development principles.",
+    ],
+  },
+]
+
+export const education = [
+  {
+    degree: "Master of Science (M.Sc.)",
+    subject: "Advanced Computer Science",
+    result: "Distinction",
+    institution: "University of Leicester, UK",
+    dates: "Jan 2024 – Jul 2025",
+    modules: ["Big Data & Predictive Analytics", "C++", "Cybersecurity", "Technology & Innovation Management"],
+  },
+  {
+    degree: "Bachelor of Engineering (B.E.)",
+    subject: "Computer Science & Engineering",
+    result: "8.55/10 (85.5%)",
+    institution: "S.N. Patel Institute of Technology & Research Centre, India",
+    dates: "Jun 2019 – Jun 2023",
+    modules: ["Artificial Intelligence", "Computer Networks", "Data Mining", "Machine Learning", "Software Engineering"],
+  },
+] as const
+
+export const highlights = [
+  { kind: "finalist", title: "Huawei Tech Arena", detail: "Finalist (Top 8/100+ teams)" },
+  { kind: "podium", title: "Cyber4Me CTF", detail: "3rd place (University of Wolverhampton)" },
+  { kind: "hackathon", title: "Encode AI London '25", detail: "\"Crypto Radio\"" },
+  { kind: "leadership", title: "University leadership:", detail: "Peer Mentor, Course Rep, Leicester 100 (policy review for 10,000+ students)" },
+  { kind: "scholarship", title: "Scholarships:", detail: "MYSY Merit Scholarship, State Aptitude Test Winner" },
+] as const
+
 export type Project = {
   title: string
   context: string

@@ -3,8 +3,16 @@ import { ArrowRight, BriefcaseBusiness, ExternalLink, GraduationCap, LayoutGrid,
 import { PortfolioCard } from "@/components/portfolio-card"
 import { DialogButton } from "@/components/portfolio-actions"
 import { ProfileLink, ProjectLinks, ProjectSourceStatus } from "@/components/profile-link"
-import { currentWork, profile, projects, professionalCases, technicalSkills } from "@/lib/profile"
+import { currentWork, earlierRoles, education, highlights, profile, projects, professionalCases, technicalSkills } from "@/lib/profile"
 import { raykdi } from "@/lib/freelance"
+
+const highlightIcons = {
+    finalist: { icon: "🏆", className: "text-yellow-400" },
+    podium: { icon: "🥉", className: "text-yellow-400" },
+    hackathon: { icon: "🎯", className: "text-blue-400" },
+    leadership: { icon: "👥", className: "text-purple-400" },
+    scholarship: { icon: "🎓", className: "text-green-400" },
+} as const
 
 interface PortfolioContentProps {
     /** Renders the copy shown inside the mobile drawer, over the wallpaper photo. */
@@ -82,112 +90,30 @@ export function PortfolioContent({ mobile = false }: PortfolioContentProps) {
                             </ul>
                         </PortfolioCard>
 
-                        {/* IBM */}
-                        <PortfolioCard wallpaper={mobile}>
-                            <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-1 mb-3">
-                                <div>
-                                    <div className="mb-1 flex items-center gap-2">
-                                        <h3 className="text-2xl font-bold dark:text-white text-gray-800">IBM</h3>
-                                        <ProfileLink href="https://www.linkedin.com/company/ibm/" label="LinkedIn" description="View IBM on LinkedIn" />
+                        {earlierRoles.map((job) => (
+                            <PortfolioCard wallpaper={mobile} key={job.company}>
+                                <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-1 mb-3">
+                                    <div>
+                                        <div className="mb-1 flex items-center gap-2">
+                                            <h3 className="text-2xl font-bold dark:text-white text-gray-800">{job.company}</h3>
+                                            <ProfileLink href={job.companyLinkedIn} label="LinkedIn" description={`View ${job.company.replace(" Pvt. Ltd.", "")} on LinkedIn`} />
+                                        </div>
+                                        <p className="dark:text-white text-gray-900 text-lg">{job.role}</p>
                                     </div>
-                                    <p className="dark:text-white text-gray-900 text-lg">Virtual Intern</p>
+                                    <span className="dark:text-white text-gray-800 text-sm whitespace-nowrap">{job.dates}</span>
                                 </div>
-                                <span className="dark:text-white text-gray-800 text-sm whitespace-nowrap">Jun 2023 – Jul 2023</span>
-                            </div>
-                            <ul className="space-y-2 mt-4">
-                                <li className="flex gap-2 dark:text-white text-gray-900 text-sm">
-                                    <span className="dark:text-white text-gray-800">•</span>
-                                    <span>Prototyped data cleaning & visualisation in Python, cutting exploratory cycle time by ~30% on sample datasets.</span>
-                                </li>
-                                <li className="flex gap-2 dark:text-white text-gray-900 text-sm">
-                                    <span className="dark:text-white text-gray-800">•</span>
-                                    <span>Evaluated classical ML models (precision/recall/AUC) and documented trade-offs for baseline selection.</span>
-                                </li>
-                                <li className="flex gap-2 dark:text-white text-gray-900 text-sm">
-                                    <span className="dark:text-white text-gray-800">•</span>
-                                    <span>Automated preprocessing (imputation/encoding/scaling) into reusable snippets for consistency across notebooks.</span>
-                                </li>
-                            </ul>
-                        </PortfolioCard>
-
-                        {/* Microsoft */}
-                        <PortfolioCard wallpaper={mobile}>
-                            <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-1 mb-3">
-                                <div>
-                                    <div className="mb-1 flex items-center gap-2">
-                                        <h3 className="text-2xl font-bold dark:text-white text-gray-800">Microsoft</h3>
-                                        <ProfileLink href="https://www.linkedin.com/company/microsoft/" label="LinkedIn" description="View Microsoft on LinkedIn" />
-                                    </div>
-                                    <p className="dark:text-white text-gray-900 text-lg">Virtual Intern</p>
-                                </div>
-                                <span className="dark:text-white text-gray-800 text-sm whitespace-nowrap">Apr 2023 – Jun 2023</span>
-                            </div>
-                            <p className="dark:text-white text-gray-900 text-base mb-3">AICTE approved Virtual Internship under the Future Ready Talent initiative</p>
-                            <ul className="space-y-2">
-                                <li className="flex gap-2 dark:text-white text-gray-900 text-sm">
-                                    <span className="dark:text-white text-gray-800">•</span>
-                                    <span>Explored Azure (Static Web Apps, Front Door, CDN) and deployed sample apps with CI/CD from GitHub (100% green builds).</span>
-                                </li>
-                                <li className="flex gap-2 dark:text-white text-gray-900 text-sm">
-                                    <span className="dark:text-white text-gray-800">•</span>
-                                    <span>Practised Git/GitHub workflows (branching, PR reviews, issues), reducing merge conflicts on small team projects.</span>
-                                </li>
-                                <li className="flex gap-2 dark:text-white text-gray-900 text-sm">
-                                    <span className="dark:text-white text-gray-800">•</span>
-                                    <span>Built mini-demos connecting Azure front ends to simple APIs with notes on cost, latency, reliability trade-offs.</span>
-                                </li>
-                            </ul>
-                        </PortfolioCard>
-
-                        {/* Direction Infosystems */}
-                        <PortfolioCard wallpaper={mobile}>
-                            <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-1 mb-3">
-                                <div>
-                                    <div className="mb-1 flex items-center gap-2">
-                                        <h3 className="text-2xl font-bold dark:text-white text-gray-800">Direction Infosystems</h3>
-                                        <ProfileLink href="https://in.linkedin.com/company/direction-infosystems" label="LinkedIn" description="View Direction Infosystems on LinkedIn" />
-                                    </div>
-                                    <p className="dark:text-white text-gray-900 text-lg">Intern</p>
-                                </div>
-                                <span className="dark:text-white text-gray-800 text-sm whitespace-nowrap">Jan 2023 – Apr 2023</span>
-                            </div>
-                            <p className="dark:text-white text-gray-800 text-sm mb-4">Bardoli</p>
-                            <ul className="space-y-2">
-                                <li className="flex gap-2 dark:text-white text-gray-900 text-sm">
-                                    <span className="dark:text-white text-gray-800">•</span>
-                                    <span>Built and maintained websites using PHP, Laravel, MySQL, Bootstrap, and jQuery in a team setting.</span>
-                                </li>
-                                <li className="flex gap-2 dark:text-white text-gray-900 text-sm">
-                                    <span className="dark:text-white text-gray-800">•</span>
-                                    <span>Assisted in UI design and code deployment, ensuring smooth handover and compatibility with in-house tools.</span>
-                                </li>
-                            </ul>
-                        </PortfolioCard>
-
-                        {/* Elsner Technologies */}
-                        <PortfolioCard wallpaper={mobile}>
-                            <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-1 mb-3">
-                                <div>
-                                    <div className="mb-1 flex items-center gap-2">
-                                        <h3 className="text-2xl font-bold dark:text-white text-gray-800">Elsner Technologies Pvt. Ltd.</h3>
-                                        <ProfileLink href="https://uk.linkedin.com/company/elsner-technology-pvt--ltd-" label="LinkedIn" description="View Elsner Technologies on LinkedIn" />
-                                    </div>
-                                    <p className="dark:text-white text-gray-900 text-lg">Summer Internship</p>
-                                </div>
-                                <span className="dark:text-white text-gray-800 text-sm whitespace-nowrap">Jun 2022 – Jul 2022</span>
-                            </div>
-                            <p className="dark:text-white text-gray-800 text-sm mb-4">Ahmedabad</p>
-                            <ul className="space-y-2">
-                                <li className="flex gap-2 dark:text-white text-gray-900 text-sm">
-                                    <span className="dark:text-white text-gray-800">•</span>
-                                    <span>Developed a basic Android-based To-Do list app using Java.</span>
-                                </li>
-                                <li className="flex gap-2 dark:text-white text-gray-900 text-sm">
-                                    <span className="dark:text-white text-gray-800">•</span>
-                                    <span>Completed foundational coding tasks while gaining exposure to agile teamwork and app development principles.</span>
-                                </li>
-                            </ul>
-                        </PortfolioCard>
+                                {job.programme && <p className="dark:text-white text-gray-900 text-base mb-3">{job.programme}</p>}
+                                {job.location && <p className="dark:text-white text-gray-800 text-sm mb-4">{job.location}</p>}
+                                <ul className={job.programme || job.location ? "space-y-2" : "space-y-2 mt-4"}>
+                                    {job.highlights.map((item) => (
+                                        <li key={item} className="flex gap-2 dark:text-white text-gray-900 text-sm">
+                                            <span className="dark:text-white text-gray-800">•</span>
+                                            <span>{item}</span>
+                                        </li>
+                                    ))}
+                                </ul>
+                            </PortfolioCard>
+                        ))}
                     </div>
                 </div>
             </section>
@@ -275,70 +201,36 @@ export function PortfolioContent({ mobile = false }: PortfolioContentProps) {
                         Education
                     </h2>
                     <div className="portfolio-content-stack">
-                        {/* Master's Degree */}
-                        <PortfolioCard wallpaper={mobile}>
-                            <div className="flex flex-wrap items-start justify-between gap-2 mb-3">
-                                <div>
-                                    <h3 className="text-2xl font-bold dark:text-white text-gray-800 mb-1">Master of Science (M.Sc.)</h3>
-                                    <p className="dark:text-white text-gray-900 text-lg">Advanced Computer Science</p>
+                        {education.map((study) => (
+                            <PortfolioCard wallpaper={mobile} key={study.degree}>
+                                <div className="flex flex-wrap items-start justify-between gap-2 mb-3">
+                                    <div>
+                                        <h3 className="text-2xl font-bold dark:text-white text-gray-800 mb-1">{study.degree}</h3>
+                                        <p className="dark:text-white text-gray-900 text-lg">{study.subject}</p>
+                                    </div>
+                                    <div className="px-3 py-1 rounded-full bg-white/10 border border-white/30">
+                                        <span className="dark:text-white text-gray-800 text-sm font-medium">{study.result}</span>
+                                    </div>
                                 </div>
-                                <div className="px-3 py-1 rounded-full bg-white/10 border border-white/30">
-                                    <span className="dark:text-white text-gray-800 text-sm font-medium">Distinction</span>
+                                <p className="dark:text-white text-gray-900 text-base mb-3">{study.institution}</p>
+                                <p className="dark:text-white text-gray-800 text-sm mb-4">{study.dates}</p>
+                                <div className="space-y-2">
+                                    <p className="dark:text-white text-gray-900 text-sm">
+                                        <span className="dark:text-white text-black font-medium">Key modules:</span> {study.modules.join(", ")}
+                                    </p>
                                 </div>
-                            </div>
-                            <p className="dark:text-white text-gray-900 text-base mb-3">University of Leicester, UK</p>
-                            <p className="dark:text-white text-gray-800 text-sm mb-4">Jan 2024 – Jul 2025</p>
-                            <div className="space-y-2">
-                                <p className="dark:text-white text-gray-900 text-sm">
-                                    <span className="dark:text-white text-black font-medium">Key modules:</span> Big Data & Predictive Analytics, C++, Cybersecurity, Technology & Innovation Management
-                                </p>
-                            </div>
-                        </PortfolioCard>
+                            </PortfolioCard>
+                        ))}
 
-                        {/* Bachelor's Degree */}
-                        <PortfolioCard wallpaper={mobile}>
-                            <div className="flex flex-wrap items-start justify-between gap-2 mb-3">
-                                <div>
-                                    <h3 className="text-2xl font-bold dark:text-white text-gray-800 mb-1">Bachelor of Engineering (B.E.)</h3>
-                                    <p className="dark:text-white text-gray-900 text-lg">Computer Science & Engineering</p>
-                                </div>
-                                <div className="px-3 py-1 rounded-full bg-white/10 border border-white/30">
-                                    <span className="dark:text-white text-gray-800 text-sm font-medium">8.55/10 (85.5%)</span>
-                                </div>
-                            </div>
-                            <p className="dark:text-white text-gray-900 text-base mb-3">S.N. Patel Institute of Technology & Research Centre, India</p>
-                            <p className="dark:text-white text-gray-800 text-sm mb-4">Jun 2019 – Jun 2023</p>
-                            <div className="space-y-2">
-                                <p className="dark:text-white text-gray-900 text-sm">
-                                    <span className="dark:text-white text-black font-medium">Key modules:</span> Artificial Intelligence, Computer Networks, Data Mining, Machine Learning, Software Engineering
-                                </p>
-                            </div>
-                        </PortfolioCard>
-
-                        {/* Highlights & Awards */}
                         <PortfolioCard wallpaper={mobile}>
                             <h4 className="text-lg font-bold dark:text-white text-gray-800 mb-4">Highlights & Awards</h4>
                             <div className="grid gap-3">
-                                <div className="flex gap-3">
-                                    <span className="text-yellow-400 mt-0.5">🏆</span>
-                                    <p className="dark:text-white text-gray-900 text-sm"><span className="font-medium dark:text-white text-black">Huawei Tech Arena</span> — Finalist (Top 8/100+ teams)</p>
-                                </div>
-                                <div className="flex gap-3">
-                                    <span className="text-yellow-400 mt-0.5">🥉</span>
-                                    <p className="dark:text-white text-gray-900 text-sm"><span className="font-medium dark:text-white text-black">Cyber4Me CTF</span> — 3rd place (University of Wolverhampton)</p>
-                                </div>
-                                <div className="flex gap-3">
-                                    <span className="text-blue-400 mt-0.5">🎯</span>
-                                    <p className="dark:text-white text-gray-900 text-sm"><span className="font-medium dark:text-white text-black">Encode AI London &apos;25</span> — &quot;Crypto Radio&quot;</p>
-                                </div>
-                                <div className="flex gap-3">
-                                    <span className="text-purple-400 mt-0.5">👥</span>
-                                    <p className="dark:text-white text-gray-900 text-sm"><span className="font-medium dark:text-white text-black">University leadership:</span> Peer Mentor, Course Rep, Leicester 100 (policy review for 10,000+ students)</p>
-                                </div>
-                                <div className="flex gap-3">
-                                    <span className="text-green-400 mt-0.5">🎓</span>
-                                    <p className="dark:text-white text-gray-900 text-sm"><span className="font-medium dark:text-white text-black">Scholarships:</span> MYSY Merit Scholarship, State Aptitude Test Winner</p>
-                                </div>
+                                {highlights.map((item) => (
+                                    <div className="flex gap-3" key={item.title}>
+                                        <span className={"mt-0.5 " + highlightIcons[item.kind].className} aria-hidden="true">{highlightIcons[item.kind].icon}</span>
+                                        <p className="dark:text-white text-gray-900 text-sm"><span className="font-medium dark:text-white text-black">{item.title}</span>{item.title.endsWith(":") ? " " : " — "}{item.detail}</p>
+                                    </div>
+                                ))}
                             </div>
                         </PortfolioCard>
                     </div>
